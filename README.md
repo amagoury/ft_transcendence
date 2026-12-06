@@ -223,6 +223,25 @@ erDiagram
     └── server/             # backend services (business logic, sockets)
 ```
 
+### Frontend / Backend boundary
+
+Frontend and backend live in the same Next.js app but are kept as separate layers that only talk over HTTP, through a shared contract.
+
+| Folder | Owner | Contains |
+|---|---|---|
+| `src/app/[locale]/`, `src/components/` | Frontend | Pages, layouts, UI components |
+| `src/app/api/` | Backend | Route handlers: validate input → call a service → return JSON |
+| `src/server/` | Backend | Business logic, Prisma, Socket.IO, OpenRouter calls |
+| `src/lib/validation/` | Shared | Zod schemas, the API contract used by both sides |
+| `prisma/` | Backend | Schema and migrations |
+
+Rules:
+
+1. Frontend code never imports from `src/server/` or Prisma; it only calls `/api/...`. Every file in `src/server/` starts with `import "server-only"`, so the build fails if a client component imports it.
+2. No database access from pages, server components or server actions: everything goes through `/api` → `src/server/services`.
+3. A feature starts with its Zod schema in `src/lib/validation/` and a stub route. The backend validates requests with it, the frontend uses it for forms and response types.
+4. `CODEOWNERS` assigns reviews by folder, and `eslint-plugin-boundaries` fails the lint when the frontend imports backend code.
+
 ## Features List
 
 *(to fill in as features are completed: feature, description, who worked on it)*
