@@ -1,8 +1,5 @@
 *This project has been created as part of the 42 curriculum by \<login1\>, \<login2\>, \<login3\>, \<login4\>.*
 
-> Replace the logins above with your real 42 intra logins — this exact wording is a
-> README requirement in the subject.
-
 # ft_transcendence
 
 Multiplayer Pong with AI, tournaments, and remote play.
